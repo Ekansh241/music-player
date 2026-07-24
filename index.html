@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <h2>🎵 My Music</h2>
+
+        <ul>
+            <li>🏠 Home</li>
+            <li>🎧 Library</li>
+            <li>❤️ Favorites</li>
+            <li>🎶 Playlists</li>
+        </ul>
+    </aside>
+
+    <!-- Main Player -->
+    <main class="player-section">
+
+        <img src="468-thumbnail.png" class="song-img">
+
+        <h1>VAARI JAAVAN</h1>
+        <p>ft. Honey Singh</p>
+
+        <audio id="song">
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+
+
+
+        <audio id="song2">
+            <source src="song2.mp3" type="audio/mpeg">
+        </audio>
+
+
+
+        <audio id="song3">
+            <source src="song3.mp3" type="audio/mpeg">
+        </audio>
+
+        <input type="range" id="progress-bar" value="0">
+
+        <div class="time-display">
+            <span id="current-time">0:00</span>
+            <span id="total-time">0:00</span>
+        </div>
+
+        <div class="controls">
+            <button onclick="skipBackward()">⏮</button>
+            <button id="ctrlIcon" onclick="playPause()">▶</button>
+            <button onclick="skipForward()">⏭</button>
+        </div>
+
+        <div class="volume-container">
+            🔉
+            <input type="range" id="volume-slider" min="0" max="100" value="100">
+            🔊
+        </div>
+
+    </main>
+
+    <!-- Playlist Panel -->
+    <aside class="playlist">
+
+    <h2>Playlist</h2>
+
+    <div class="song-item active"
+        data-title="VAARI JAAVAN"
+        data-artist="Honey Singh"
+        data-src="song.mp3"
+        data-img="468-thumbnail.png">
+
+        🎵 Vaari Jaavan
+    </div>
+
+    <div class="song-item"
+        data-title="BROWN RANG"
+        data-artist="Honey Singh"
+        data-src="song2.mp3"
+        data-img="brownrang.jpg">
+
+        🎵 Brown Rang
+    </div>
+
+    <div class="song-item"
+        data-title="BLUE EYES"
+        data-artist="Honey Singh"
+        data-src="song3.mp3"
+        data-img="blueeyes.jpg">
+
+        🎵 Blue Eyes
+    </div>
+
+</aside>
+
+
+</div>
+
+<script>
+
+
+let song = document.getElementById("song");
+let progressBar = document.getElementById("progress-bar");
+let ctrlIcon = document.getElementById("ctrlIcon");
+let currentTime = document.getElementById("current-time");
+let totalTime = document.getElementById("total-time");
+
+
+song.onloadedmetadata = function(){
+    progressBar.max = song.duration;
+    totalTime.innerHTML = formatTime(song.duration);
+}
+
+
+function playPause(){
+
+
+    if(song.paused){
+        song.play();
+        ctrlIcon.innerHTML="⏸";
+    }else{
+        song.pause();
+        ctrlIcon.innerHTML="▶";
+    }
+
+
+}
+
+
+song.ontimeupdate=function(){
+    progressBar.value=song.currentTime;
+    currentTime.innerHTML=formatTime(song.currentTime);
+}
+
+
+progressBar.oninput=function(){
+    song.currentTime=progressBar.value;
+}
+
+
+function skipBackward(){
+    song.currentTime-=10;
+}
+
+
+function skipForward(){
+    song.currentTime+=10;
+}
+
+
+document.getElementById("volume-slider")
+.addEventListener("input",function(){
+    song.volume=this.value/100;
+});
+
+
+function formatTime(sec){
+
+
+    let m=Math.floor(sec/60);
+    let s=Math.floor(sec%60);
+
+
+    if(s<10) s="0"+s;
+
+
+    return m+":"+s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
